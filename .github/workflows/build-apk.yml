@@ -28,6 +28,9 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      - name: Patch native sources
+        run: python3 .github/scripts/patch-native.py
+
       - name: Install Android SDK components
         run: |
           SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
