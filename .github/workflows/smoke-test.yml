@@ -1,0 +1,81 @@
+name: Smoke test APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "debug/**" ]
+
+permissions:
+  contents: read
+  actions: read
+  issues: write
+  pull-requests: write
+
+env:
+  # Run whose DeGram-apk artifact is tested
+  RUN_ID: "46591929269"
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: DeGram-apk
+          path: out
+          run-id: ${{ env.RUN_ID }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          disable-animations: true
+          script: bash .github/scripts/smoke.sh
+
+      - name: Build report
+        if: always()
+        run: |
+          {
+            echo "## Smoke test (Android 14 x86_64 emulator, run ${RUN_ID})"
+            echo
+            echo '```'
+            cat status.txt 2>/dev/null || echo "no status"
+            echo '```'
+            echo "### Crash"
+            echo '```'
+            grep -A 40 "FATAL EXCEPTION" full.txt 2>/dev/null | head -100
+            grep -B 3 -A 35 "Fatal signal" full.txt 2>/dev/null | head -80
+            echo '```'
+            echo "### org.telegram / tgnet lines (tail)"
+            echo '```'
+            grep -i -E "telegram|degram|tgnet|AndroidRuntime" full.txt 2>/dev/null | tail -40
+            echo '```'
+          } | head -c 60000 > report.md
+
+      - name: Comment on PR 1
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh issue comment 1 --repo "$GITHUB_REPOSITORY" --body-file report.md
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke-log
+          path: |
+            full.txt
+            install.txt
+            status.txt
+            screen.png
