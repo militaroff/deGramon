@@ -3241,7 +3241,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                     if (error == null || error.text == null) {
                         needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), "Не удалось связаться с Telegram. Проверьте интернет и повторите попытку.");
                     } else if (error.text.contains("API_ID_INVALID") || error.text.contains("API_ID_PUBLISHED_FLOOD")) {
-                        needShowAlert("DeGram не настроен", "Для авторизации нужны собственные Telegram API_ID и API_HASH. Добавьте их в GitHub Secrets: DEGRAM_TG_API_ID и DEGRAM_TG_API_HASH, затем пересоберите APK.");
+                        needShowAlert("Нужны ключи разработчика", "Сейчас DeGram собран с демонстрационными ключами Telegram из открытых исходников. Они предназначены только для тестов и не работают в распространяемом клиенте (API_ID_PUBLISHED_FLOOD). Нужны собственные API_ID и API_HASH разработчика DeGram. Пользователям приложения получать или вводить эти ключи не нужно.");
                     } else if (error.text != null) {
                         if (error.text.contains("SESSION_PASSWORD_NEEDED")) {
                             TL_account.getPassword req2 = new TL_account.getPassword();
