@@ -1,0 +1,32 @@
+name: Inspect sources
+
+on:
+  push:
+    branches: [ "debug/inspect" ]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  inspect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Run inspect commands
+        run: bash .github/inspect/cmd.sh > out.txt 2>&1 || true
+
+      - name: Comment
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            echo "## INSPECT ${GITHUB_SHA::7}"
+            echo '```'
+            head -c 62000 out.txt
+            echo '```'
+          } > body.md
+          gh issue comment 1 --repo "$GITHUB_REPOSITORY" --body-file body.md
