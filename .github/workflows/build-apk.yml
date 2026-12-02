@@ -41,7 +41,9 @@ jobs:
       - name: Build standalone APK
         env:
           ANDROID_NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/27.2.12479018
-        run: gradle --parallel :TMessagesProj_AppStandalone:assembleAfatStandalone --stacktrace
+          DEGRAM_TG_API_ID: ${{ secrets.DEGRAM_TG_API_ID }}
+          DEGRAM_TG_API_HASH: ${{ secrets.DEGRAM_TG_API_HASH }}
+        run: gradle --parallel :TMessagesProj_AppStandalone:assembleAfatStandalone -PDEGRAM_TG_API_ID="$DEGRAM_TG_API_ID" -PDEGRAM_TG_API_HASH="$DEGRAM_TG_API_HASH" --stacktrace
 
       - name: Rename APK
         run: |

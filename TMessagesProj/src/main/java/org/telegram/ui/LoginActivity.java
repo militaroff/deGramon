@@ -3238,7 +3238,11 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                         fillNextCodeParams(params, (TLRPC.auth_SentCode) response);
                     }
                 } else {
-                    if (error.text != null) {
+                    if (error == null || error.text == null) {
+                        needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), "Не удалось связаться с Telegram. Проверьте интернет и повторите попытку.");
+                    } else if (error.text.contains("API_ID_INVALID") || error.text.contains("API_ID_PUBLISHED_FLOOD")) {
+                        needShowAlert("DeGram не настроен", "Для авторизации нужны собственные Telegram API_ID и API_HASH. Добавьте их в GitHub Secrets: DEGRAM_TG_API_ID и DEGRAM_TG_API_HASH, затем пересоберите APK.");
+                    } else if (error.text != null) {
                         if (error.text.contains("SESSION_PASSWORD_NEEDED")) {
                             TL_account.getPassword req2 = new TL_account.getPassword();
                             ConnectionsManager.getInstance(currentAccount).sendRequest(req2, (response1, error1) -> AndroidUtilities.runOnUIThread(() -> {
@@ -8567,7 +8571,11 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                     }, 150);
                 } else {
                     needHideProgress(false);
-                    if (error.text.contains("PHONE_NUMBER_INVALID")) {
+                    if (error == null || error.text == null) {
+                        needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), "Не удалось завершить регистрацию в Telegram. Проверьте подключение и повторите попытку.");
+                    } else if (error.text.contains("API_ID_INVALID") || error.text.contains("API_ID_PUBLISHED_FLOOD")) {
+                        needShowAlert("DeGram не настроен", "Для авторизации нужны собственные Telegram API_ID и API_HASH. Добавьте их в GitHub Secrets: DEGRAM_TG_API_ID и DEGRAM_TG_API_HASH, затем пересоберите APK.");
+                    } else if (error.text.contains("PHONE_NUMBER_INVALID")) {
                         needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getString("InvalidPhoneNumber", R.string.InvalidPhoneNumber));
                     } else if (error.text.contains("PHONE_CODE_EMPTY") || error.text.contains("PHONE_CODE_INVALID")) {
                         needShowAlert(getString(R.string.RestorePasswordNoEmailTitle), getString("InvalidCode", R.string.InvalidCode));
