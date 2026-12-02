@@ -120,6 +120,8 @@
             android:enabled="true"
             android:name="org.telegram.messenger.DefaultIcon"
             android:targetActivity="org.telegram.ui.LaunchActivity"
+            android:icon="@drawable/ic_degram_spider"
+            android:roundIcon="@drawable/ic_degram_spider"
             android:exported="true">
 
             <intent-filter>
