@@ -63,16 +63,22 @@ jobs:
             echo '```'
           } | head -c 60000 > report.md
 
-      - name: Comment on PR 1
+      - name: Comment on matching pull request
         if: always()
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh issue comment 1 --repo "$GITHUB_REPOSITORY" --body-file report.md
+        run: |
+          PR_NUMBER="$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --state all --json number --jq '.[0].number // empty')"
+          if [ -n "$PR_NUMBER" ]; then
+            gh issue comment "$PR_NUMBER" --repo "$GITHUB_REPOSITORY" --body-file report.md
+          else
+            echo "No pull request found for branch $BRANCH; report will be kept as an artifact."
+          fi
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: smoke-log-${{ github.event.workflow_run.head_branch }}
+          name: smoke-log-${{ github.event.workflow_run.id }}
           path: |
             full.txt
             status.txt
