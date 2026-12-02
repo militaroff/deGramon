@@ -115,6 +115,9 @@ dependencies {
 }
 
 android {
+    def degramApiId = (project.findProperty("DEGRAM_TG_API_ID") ?: System.getenv("DEGRAM_TG_API_ID") ?: "4").toString()
+    def degramApiHash = (project.findProperty("DEGRAM_TG_API_HASH") ?: System.getenv("DEGRAM_TG_API_HASH") ?: "014b35b6184100b085b0d0572f9b5103").toString()
+
     compileSdkVersion 36
     buildToolsVersion '36.0.0'
     ndkVersion "27.2.12479018"
@@ -145,6 +148,8 @@ android {
     }
 
     defaultConfig {
+        buildConfigField "int", "DEGRAM_TG_API_ID", degramApiId
+        buildConfigField "String", "DEGRAM_TG_API_HASH", "\"${degramApiHash}\""
         minSdkVersion 23
         targetSdkVersion 36
 
