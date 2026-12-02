@@ -17,6 +17,7 @@ import android.widget.Toast;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.telegram.messenger.AndroidUtilities;
+import org.telegram.messenger.R;
 import org.telegram.messenger.DegramApi;
 import org.telegram.messenger.DegramPremium;
 import org.telegram.messenger.UserConfig;
