@@ -3,13 +3,17 @@ name: Build APK
 on:
   workflow_dispatch:
   push:
-    branches: [ "feature/**", "master", "config/**" ]
+    branches: [ "master", "feature/degram-ios-ui-and-core" ]
     tags: [ "v*" ]
 
 permissions:
   contents: write
   issues: write
   pull-requests: write
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build:
