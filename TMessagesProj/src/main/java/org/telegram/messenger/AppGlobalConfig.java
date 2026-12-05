@@ -120,6 +120,9 @@ public class AppGlobalConfig {
     /** On-device speech recognition (dictation, live transcript, live captions, local transcription): "premium" | "enabled" | "disabled". */
     public final ConfigString speechToText = ofString("speech_to_text", "enabled");
 
+    /** Telegram News feed availability: premium, enabled or disabled (server-controlled). */
+    public final ConfigString newsFeed = ofString("news_feed", "premium");
+
     public final ConfigInt communityPeersLimit = ofInt("community_peers_limit", 100);
     public final ConfigInt communityBotPeersLimit = ofInt("community_bot_peers_limit", 100);
 
