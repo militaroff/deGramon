@@ -28,6 +28,9 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      - name: Patch native sources
+        run: python3 .github/scripts/patch-native.py
+
       - name: Install Android SDK components
         run: |
           SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
@@ -41,8 +44,8 @@ jobs:
       - name: Build standalone APK
         env:
           ANDROID_NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/27.2.12479018
-          DEGRAM_TG_API_ID: ${{ secrets.DEGRAM_TG_API_ID }}
-          DEGRAM_TG_API_HASH: ${{ secrets.DEGRAM_TG_API_HASH }}
+          DEGRAM_TG_API_ID: ${{ secrets.DEGRAM_TG_API_ID || secrets.TG_API_ID }}
+          DEGRAM_TG_API_HASH: ${{ secrets.DEGRAM_TG_API_HASH || secrets.TG_API_HASH }}
         run: gradle --parallel :TMessagesProj_AppStandalone:assembleAfatStandalone -PDEGRAM_TG_API_ID="$DEGRAM_TG_API_ID" -PDEGRAM_TG_API_HASH="$DEGRAM_TG_API_HASH" --stacktrace
 
       - name: Rename APK
