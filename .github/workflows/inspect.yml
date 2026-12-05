@@ -15,11 +15,14 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
         with:
           ref: feature/degram-ios-ui-and-core
+          path: target
 
       - name: Run inspect commands
-        run: bash .github/inspect/cmd.sh > out.txt 2>&1 || true
+        run: cd target && bash ../.github/inspect/cmd.sh > ../out.txt 2>&1 || true
 
       - name: Comment
         env:
