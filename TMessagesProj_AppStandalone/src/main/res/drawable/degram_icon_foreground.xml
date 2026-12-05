@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- ring -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#7C3AED"
+        android:strokeWidth="2"
+        android:pathData="M24,54 A30,30 0 1,1 84,54 A30,30 0 1,1 24,54 Z" />
+
+    <!-- paper plane -->
+    <path
+        android:fillColor="#A78BFA"
+        android:pathData="M30,58 L78,38 L64,76 L52,66 L48,76 L46,62 Z" />
+    <path
+        android:fillColor="#7C3AED"
+        android:pathData="M46,62 L78,38 L52,66 Z" />
+
+    <!-- spider legs -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#8B5CF6"
+        android:strokeWidth="1.4"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M52,34 L45,29 L40,33 M52,35 L44,35 L38,41 M52,36 L45,40 L41,47 M53,31 L47,25 L42,25 M56,34 L63,29 L68,33 M56,35 L64,35 L70,41 M56,36 L63,40 L67,47 M55,31 L61,25 L66,25" />
+
+    <!-- spider body -->
+    <path
+        android:fillColor="#7C3AED"
+        android:pathData="M49,29 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0" />
+    <path
+        android:fillColor="#7C3AED"
+        android:pathData="M51,36 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0" />
+
+    <!-- eyes -->
+    <path
+        android:fillColor="#E9D5FF"
+        android:pathData="M51.7,36.2 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0" />
+    <path
+        android:fillColor="#E9D5FF"
+        android:pathData="M54.5,36.2 a0.9,0.9 0 1,0 1.8,0 a0.9,0.9 0 1,0 -1.8,0" />
+</vector>
