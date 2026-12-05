@@ -11942,4 +11942,30 @@
     <string name="SpeechToTextLiveCaptions">Live Captions</string>
     <string name="SpeechToTextLiveCaptionsOn">Enabled</string>
     <string name="SpeechToTextLiveCaptionsOff">Disabled</string>
+
+    <!-- Telegram 13.4 News feed -->
+<string name="NewsSaveInterests">Save Interests</string>
+<string name="NewsCompact">Compact</string>
+<string name="NewsExpanded">Expanded</string>
+<string name="NewsCaughtUpTitleScroll">Nothing left to scroll.</string>
+<string name="NewsCaughtUpTitleHeadlines">No more headlines!</string>
+<string name="NewsCaughtUpTitle">You\'re all caught up!</string>
+<string name="NewsCaughtUpSubtitleScroll">Go make some news of your own.</string>
+<string name="NewsCaughtUpSubtitleHeadlines">Your brain deserves a little vacation.</string>
+<string name="NewsCaughtUpSubtitle">The world can wait. Go live a little.</string>
+<string name="NewsInterestsSaved">Interests saved</string>
+<string name="NewsInterestsError">Could not save your interests. Please try again.</string>
+<string name="NewsInterestingDone">You will see more posts like this.</string>
+<string name="NewsNotInterestedDone">You will see fewer posts like this.</string>
+<string name="NewsInteresting">Interesting</string>
+<string name="NewsNotInterested">Not Interested</string>
+<string name="NewsForYou">For you</string>
+<string name="NewsNewPosts">New posts</string>
+<string name="NewsNewPostsCount">%1$d new</string>
+<string name="NewsExpandPost">Expand</string>
+<string name="NewsCollapsePost">Collapse</string>
+<string name="NewsTitle">News</string>
+
+    <!-- Additional Telegram News resources -->
+<string name="NewsInterests">What are you interested in?</string>
 </resources>

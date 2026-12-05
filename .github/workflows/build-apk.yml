@@ -3,7 +3,7 @@ name: Build APK
 on:
   workflow_dispatch:
   push:
-    branches: [ "master", "feature/degram-ios-ui-and-core", "feature/degram-ios-profile" ]
+    branches: [ "master", "feature/degram-ios-ui-and-core", "feature/degram-ios-profile", "feature/degram-telegram-news-feed" ]
     tags: [ "v*" ]
 
 permissions:

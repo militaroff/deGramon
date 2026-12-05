@@ -24115,6 +24115,26 @@ public class MessagesController extends BaseController implements NotificationCe
     }
 
     /** The speech_to_text app config: on-device speech recognition offered to this user. */
+    /** Whether Telegram's News tab is enabled for this account by the server app config. */
+    public boolean newsFeedAllowed() {
+        final String value = config.newsFeed.get();
+        if (value == null) return false;
+        switch (value) {
+            case "premium":
+                return getUserConfig().isPremium();
+            case "enabled":
+                return true;
+            default:
+            case "disabled":
+                return false;
+        }
+    }
+
+    /** The optional Calls tab is hidden while News replaces Contacts. */
+    public boolean callsTabShown() {
+        return getUserConfig().showCallsTab && !newsFeedAllowed();
+    }
+
     public boolean speechToTextAllowed() {
         final String v = config.speechToText.get();
         if (v == null) return false;
