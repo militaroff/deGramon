@@ -1,22 +1,28 @@
 J=TMessagesProj/src/main/java/org/telegram
 MC=$J/messenger/MessagesController.java
+MS=$J/messenger/MessagesStorage.java
+NC=$J/messenger/NotificationCenter.java
 CA=$J/ui/ChatActivity.java
 CELL=$J/ui/Cells/ChatMessageCell.java
 
-echo "== deleteMessagesByPush usages"
-grep -rn "deleteMessagesByPush" $J | cut -c1-220 | head -20
+echo "== MC deletedMessages"
+grep -n "deletedMessages" $MC | head -30
+for L in $(grep -n "deletedMessages.size()" $MC | head -2 | cut -d: -f1); do
+  echo "-- around $L"
+  sed -n "$((L-3)),$((L+28))p" $MC | cut -c1-210
+done
 
-echo "== MessagesController.deleteMessagesByPush"
-L=$(grep -n "void deleteMessagesByPush" $MC | head -1 | cut -d: -f1)
-sed -n "${L},$((L+50))p" $MC | cut -c1-200
+echo "== MS markMessagesAsDeleted"
+grep -n "markMessagesAsDeleted(" $MS | head
 
-echo "== ChatActivity messagesDeleted"
-grep -n "NotificationCenter.messagesDeleted" $CA | head
-L=$(grep -n "id == NotificationCenter.messagesDeleted" $CA | head -1 | cut -d: -f1)
-sed -n "${L},$((L+55))p" $CA | cut -c1-200
+echo "== NC events"
+grep -n "messagesDeleted = totalEvents" $NC
 
-echo "== ChatMessageCell draw entry points"
-grep -n "protected void onDraw(\|public void drawContent\|void drawMessageText\|void drawNamesLayout\|void drawBackgroundInternal\|void drawBackground(" $CELL | head -20
+echo "== CA register"
+sed -n 2904,2914p $CA | cut -c1-150
+grep -n "public void didReceivedNotification" $CA | head -3
 
-echo "== MessageObject deleted"
-grep -n "public boolean deleted\|boolean deleted" $J/messenger/MessageObject.java | head
+echo "== CELL bounds"
+grep -n "getBackgroundDrawableLeft\|getBackgroundDrawableRight\|getBackgroundDrawableTop\|getBackgroundDrawableBottom\|int backgroundDrawableLeft\|int backgroundDrawableRight" $CELL | head
+sed -n 12719,12735p $CELL | cut -c1-170
+sed -n 17343,17362p $CELL | cut -c1-170
