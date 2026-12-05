@@ -5595,6 +5595,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         onlineTextView.setPadding(AndroidUtilities.dp(4), AndroidUtilities.dp(2), AndroidUtilities.dp(4), AndroidUtilities.dp(2));
         onlineTextView.setFocusable(true);
         avatarContainer2.addView(onlineTextView, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.LEFT | Gravity.TOP, 109 - 4, -2, 8 - 4, 0));
+
         checkPhotoDescriptionAlpha();
         avatarContainer2.addView(animatedStatusView);
 
