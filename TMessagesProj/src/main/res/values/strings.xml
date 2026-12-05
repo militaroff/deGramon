@@ -11965,4 +11965,7 @@
 <string name="NewsExpandPost">Expand</string>
 <string name="NewsCollapsePost">Collapse</string>
 <string name="NewsTitle">News</string>
+
+    <!-- Additional Telegram News resources -->
+<string name="NewsInterests">What are you interested in?</string>
 </resources>
