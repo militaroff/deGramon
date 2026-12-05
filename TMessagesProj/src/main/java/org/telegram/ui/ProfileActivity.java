@@ -5595,6 +5595,18 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
         onlineTextView.setPadding(AndroidUtilities.dp(4), AndroidUtilities.dp(2), AndroidUtilities.dp(4), AndroidUtilities.dp(2));
         onlineTextView.setFocusable(true);
         avatarContainer2.addView(onlineTextView, LayoutHelper.createFrame(LayoutHelper.WRAP_CONTENT, LayoutHelper.WRAP_CONTENT, Gravity.LEFT | Gravity.TOP, 109 - 4, -2, 8 - 4, 0));
+
+        // DeGram's own-profile identity card: a compact iOS-inspired glass surface.
+        // It is deliberately limited to the user's own profile; other users keep Telegram's native layout.
+        if (myProfile) {
+            View degramProfileCard = createDegramProfileCard(context);
+            FrameLayout.LayoutParams degramCardParams = new FrameLayout.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, dp(104), Gravity.TOP | Gravity.CENTER_HORIZONTAL);
+            degramCardParams.leftMargin = dp(16);
+            degramCardParams.rightMargin = dp(16);
+            degramCardParams.topMargin = getHeaderOnlyExtraHeight() + getActionsExtraHeight();
+            frameLayout.addView(degramProfileCard, degramCardParams);
+        }
         checkPhotoDescriptionAlpha();
         avatarContainer2.addView(animatedStatusView);
 
@@ -6204,7 +6216,63 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     }
 
     private int getHeaderExtraHeight() {
-        return getHeaderOnlyExtraHeight() + getActionsExtraHeight();
+        // Reserve scrollable space for the DeGram identity card rendered below the native profile header.
+        return getHeaderOnlyExtraHeight() + getActionsExtraHeight() + (myProfile ? dp(116) : 0);
+    }
+
+    private View createDegramProfileCard(Context context) {
+        TLRPC.User profileUser = getMessagesController().getUser(userId);
+        String username = profileUser == null ? null : profileUser.username;
+        boolean hasUsername = !TextUtils.isEmpty(username);
+        boolean premium = profileUser != null && profileUser.premium;
+
+        LinearLayout card = new LinearLayout(context);
+        card.setOrientation(LinearLayout.VERTICAL);
+        card.setGravity(Gravity.CENTER_VERTICAL);
+        card.setPadding(dp(16), dp(12), dp(16), dp(12));
+
+        GradientDrawable background = new GradientDrawable();
+        background.setColor(Theme.isCurrentThemeDark() ? 0xE6222D3C : 0xEFFFFFFF);
+        background.setCornerRadius(dp(22));
+        background.setStroke(dp(1), Theme.isCurrentThemeDark() ? 0x33FFFFFF : 0x1F18243A);
+        card.setBackground(background);
+        card.setElevation(dp(5));
+
+        TextView eyebrow = new TextView(context);
+        eyebrow.setText("DEGRAM  ·  PROFILE");
+        eyebrow.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 10);
+        eyebrow.setLetterSpacing(0.12f);
+        eyebrow.setTypeface(Typeface.DEFAULT_BOLD);
+        eyebrow.setTextColor(Theme.isCurrentThemeDark() ? 0xFF9BAAC0 : 0xFF68758A);
+        card.addView(eyebrow, new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+
+        TextView identity = new TextView(context);
+        identity.setText(hasUsername ? "@" + username : "Your DeGram identity");
+        identity.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 17);
+        identity.setTypeface(Typeface.DEFAULT_BOLD);
+        identity.setTextColor(Theme.isCurrentThemeDark() ? 0xFFF5F7FB : 0xFF182235);
+        identity.setSingleLine(true);
+        identity.setEllipsize(TextUtils.TruncateAt.END);
+        LinearLayout.LayoutParams identityParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        identityParams.topMargin = dp(3);
+        card.addView(identity, identityParams);
+
+        TextView detail = new TextView(context);
+        detail.setText(hasUsername
+                ? (premium ? "Telegram Premium member" : "Your profile, your space")
+                : "Add a username in Telegram settings to make your profile easier to find");
+        detail.setTextSize(TypedValue.COMPLEX_UNIT_DIP, 12);
+        detail.setTextColor(Theme.isCurrentThemeDark() ? 0xFFB2BDCC : 0xFF778397);
+        detail.setMaxLines(1);
+        detail.setEllipsize(TextUtils.TruncateAt.END);
+        LinearLayout.LayoutParams detailParams = new LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT);
+        detailParams.topMargin = dp(2);
+        card.addView(detail, detailParams);
+
+        return card;
     }
 
     private final BoolAnimator animatorBottomButtonVisibility = new BoolAnimator(0,
