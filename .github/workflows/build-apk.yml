@@ -3,7 +3,7 @@ name: Build APK
 on:
   workflow_dispatch:
   push:
-    branches: [ "feature/**", "master" ]
+    branches: [ "feature/**", "config/**", "master" ]
     tags: [ "v*" ]
 
 permissions:
@@ -14,10 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     steps:
-      - name: Free disk space
-        run: |
-          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost "$AGENT_TOOLSDIRECTORY" || true
-          df -h /
+      - name: Check available disk space
+        run: df -h /
 
       - uses: actions/checkout@v4
         with:
@@ -47,10 +45,19 @@ jobs:
         with:
           gradle-version: "8.13"
 
+      - name: Configure Android NDK
+        run: echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
+
       - name: Build standalone APK
         env:
-          ANDROID_NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/27.2.12479018
-        run: gradle --parallel :TMessagesProj_AppStandalone:assembleAfatStandalone --stacktrace
+          TELEGRAM_API_ID: ${{ secrets.TELEGRAM_API_ID }}
+          TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH }}
+        run: |
+          test -n "$TELEGRAM_API_ID" || (echo "Missing TELEGRAM_API_ID repository secret" && exit 1)
+          test -n "$TELEGRAM_API_HASH" || (echo "Missing TELEGRAM_API_HASH repository secret" && exit 1)
+          [[ "$TELEGRAM_API_ID" =~ ^[0-9]+$ ]] || (echo "TELEGRAM_API_ID must be numeric" && exit 1)
+          [[ "$TELEGRAM_API_HASH" =~ ^[a-fA-F0-9]{32}$ ]] || (echo "TELEGRAM_API_HASH must be 32 hexadecimal characters" && exit 1)
+          gradle --parallel :TMessagesProj_AppStandalone:assembleAfatStandalone --stacktrace
 
       - name: Rename APK
         run: |
